@@ -135,9 +135,9 @@ When you need more capability than free models provide, these options deliver ex
 - **[Plan Agent](/docs/code-with-ai/agents/using-agents#plan):** Planning without expensive file operations
 - **[Debug Agent](/docs/code-with-ai/agents/using-agents#debug):** Focused troubleshooting
 
-**Custom modes for budget control:**
+**Custom agents for budget control:**
 
-- Create modes that restrict expensive tools
+- Create agents that restrict expensive tools
 - Limit file access to specific directories
 - Control which operations are auto-approved
 
@@ -228,7 +228,7 @@ When you need more capability than free models provide, these options deliver ex
 **Reduce system prompt size:**
 
 - [Disable MCP](/docs/automate/mcp/using-in-kilo-code) if not using external tools
-- Use focused custom modes
+- Use focused custom agents
 - Minimize unnecessary context
 
 **Optimize conversation length:**
