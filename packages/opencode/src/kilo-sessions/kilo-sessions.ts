@@ -17,6 +17,8 @@ import simpleGit from "simple-git"
 import { RemoteWS } from "@/kilo-sessions/remote-ws"
 import { RemoteSender } from "@/kilo-sessions/remote-sender"
 import { SessionStatus } from "@/session/status"
+import { Question } from "@/question"
+import { PermissionNext } from "@/permission/next"
 
 export namespace KiloSessions {
   const log = Log.create({ service: "kilo-sessions" })
@@ -137,6 +139,21 @@ export namespace KiloSessions {
   let remoteSeq = 0
   let viewedSessionId: string | undefined
 
+  async function deriveStatus(sessionID: string): Promise<"idle" | "busy" | "question" | "permission" | "retry"> {
+    const permissions = (await PermissionNext.list()).filter((p) => p.sessionID === sessionID)
+    if (permissions.length > 0) return "permission"
+
+    const questions = (await Question.list()).filter((q) => q.sessionID === sessionID)
+    if (questions.length > 0) return "question"
+
+    return SessionStatus.get(sessionID).type
+  }
+
+  async function deriveAndSyncStatus(sessionID: string) {
+    const status = await deriveStatus(sessionID)
+    await ingest.sync(sessionID, [{ type: "session_status", data: { status } }])
+  }
+
   export async function init() {
     if (ingestDisabled) return
 
@@ -205,6 +222,19 @@ export namespace KiloSessions {
     Bus.subscribe(Session.Event.TurnClose, async (evt) => {
       await ingest.sync(evt.properties.sessionID, [{ type: "session_close", data: { reason: evt.properties.reason } }])
     })
+
+    // Session status changes (busy/idle/retry), question lifecycle, permission lifecycle
+    const syncStatus = (evt: { properties: { sessionID: string } }) => {
+      void deriveAndSyncStatus(evt.properties.sessionID).catch((error) =>
+        log.error("status sync failed", { sessionID: evt.properties.sessionID, error: String(error) }),
+      )
+    }
+    Bus.subscribe(SessionStatus.Event.Status, syncStatus)
+    Bus.subscribe(Question.Event.Asked, syncStatus)
+    Bus.subscribe(Question.Event.Replied, syncStatus)
+    Bus.subscribe(Question.Event.Rejected, syncStatus)
+    Bus.subscribe(PermissionNext.Event.Asked, syncStatus)
+    Bus.subscribe(PermissionNext.Event.Replied, syncStatus)
 
     const cfg = await Config.getGlobal()
     if (remoteEnabled || cfg.remote_control)
@@ -518,6 +548,10 @@ export namespace KiloSessions {
       {
         type: "model",
         data: models,
+      },
+      {
+        type: "session_status",
+        data: { status: await deriveStatus(sessionId) },
       },
     ])
   }
