@@ -189,8 +189,8 @@ export const VscodeSessionTurn: Component<VscodeSessionTurnProps> = (props) => {
             </div>
           </Show>
 
-          {/* Diff summary — shown after completion */}
-          <Show when={diffs().length > 0}>
+          {/* Diff summary — shown after completion (hidden when git is not installed) */}
+          <Show when={diffs().length > 0 && server.gitInstalled()}>
             <div class="vscode-session-turn-diffs" data-component="session-turn">
               <Collapsible open={open()} onOpenChange={setOpen} variant="ghost">
                 <Collapsible.Trigger>

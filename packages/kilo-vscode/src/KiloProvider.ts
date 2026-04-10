@@ -48,6 +48,7 @@ import { parseMessageFiles } from "./kilo-provider/message-files"
 import { matchFollowup, recordFollowup, type Followup } from "./kilo-provider/followup-session"
 import { childID } from "./kilo-provider/task-session"
 import { retryable, backoff, MAX_RETRIES } from "./util/retry"
+import { initGitWatcher } from "./kilo-provider/git-check"
 // legacy-migration start
 import {
   checkAndShowMigrationWizard,
@@ -195,10 +196,10 @@ export class KiloProvider implements vscode.WebviewViewProvider, TelemetryProper
   private slimEditMetadata = true
 
   private pendingFollowup: Followup | null = null
-  /** Worktree diff stats poller for the sidebar badge — reuses GitStatsPoller (local stats only) */
   private statsPoller: GitStatsPoller | null = null
   private statsGitOps: GitOps | null = null
   private cachedStats: unknown = null
+  private gitWatcher: import("vscode").Disposable | null = null
 
   /** Optional interceptor called before the standard message handler.
    *  Return null to consume the message, or return a (possibly transformed) message. */
@@ -1205,8 +1206,7 @@ export class KiloProvider implements vscode.WebviewViewProvider, TelemetryProper
       this.sendTimelineSetting()
       this.postMessage({ type: "extensionDataReady" })
 
-      // Start polling worktree diff stats for the sidebar badge
-      this.startStatsPolling()
+      this.gitWatcher = await initGitWatcher(getWorkspaceRoot(), this)
 
       console.log("[Kilo New] KiloProvider: ✅ initializeConnection completed successfully")
     } catch (error) {
@@ -3234,9 +3234,12 @@ export class KiloProvider implements vscode.WebviewViewProvider, TelemetryProper
     return this.marketplace
   }
 
-  // ── Worktree stats polling (sidebar diff badge) ──────────────────
+  stopStatsPolling(): void {
+    this.statsPoller?.stop()
+    this.statsPoller = null
+  }
 
-  private startStatsPolling(): void {
+  startStatsPolling(): void {
     this.statsPoller?.stop()
     this.statsGitOps?.dispose()
     const git = new GitOps({ log: () => {} })
@@ -3271,6 +3274,7 @@ export class KiloProvider implements vscode.WebviewViewProvider, TelemetryProper
     this.focusSession()
     this.statsPoller?.stop()
     this.statsGitOps?.dispose()
+    this.gitWatcher?.dispose()
     this.unsubscribeEvent?.()
     this.unsubscribeState?.()
     this.unsubscribeNotificationDismiss?.()
