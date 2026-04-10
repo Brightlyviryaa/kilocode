@@ -48,7 +48,7 @@ import { parseMessageFiles } from "./kilo-provider/message-files"
 import { matchFollowup, recordFollowup, type Followup } from "./kilo-provider/followup-session"
 import { childID } from "./kilo-provider/task-session"
 import { retryable, backoff, MAX_RETRIES } from "./util/retry"
-import { initGitWatcher } from "./kilo-provider/git-check"
+import { initGitWatcher, isGitRepo } from "./kilo-provider/git-check"
 // legacy-migration start
 import {
   checkAndShowMigrationWizard,
@@ -341,8 +341,8 @@ export class KiloProvider implements vscode.WebviewViewProvider, TelemetryProper
         data: profileData,
       })
 
-      // Re-send cached worktree stats so the badge renders immediately after webview reload.
       if (this.cachedStats) this.postMessage(this.cachedStats)
+      isGitRepo(getWorkspaceRoot()).then((repo) => this.postMessage({ type: "gitStatus", repo }))
 
       // Seed session status map so the Settings panel knows about already-running sessions.
       // Must run after webview is ready (postMessage is a no-op before that).
