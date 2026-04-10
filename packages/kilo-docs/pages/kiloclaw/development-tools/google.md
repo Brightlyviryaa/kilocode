@@ -11,6 +11,10 @@ Connect a dedicated Google account to KiloClaw so it can interact with Google Wo
 We strongly recommend creating a **dedicated Google account** specifically for KiloClaw rather than connecting your personal Google account. This keeps your personal data separate and gives you full control over what KiloClaw can access. Throughout this guide, "the KiloClaw Google account" refers to this dedicated account.
 {% /callout %}
 
+{% callout type="tip" title="Google Workspace users" %}
+If your organization uses Google Workspace, consider creating the dedicated bot account inside your Workspace domain (e.g., `claw@yourcompany.com`) rather than as a standalone `@gmail.com` account. A Workspace-managed account benefits from your organization's admin policies, makes calendar sharing and internal collaboration seamless, and avoids external-sharing friction that free Gmail accounts can encounter.
+{% /callout %}
+
 ## What You Get
 
 Once setup is complete, your KiloClaw machine will have the following configured automatically:
