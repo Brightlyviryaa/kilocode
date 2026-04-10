@@ -928,6 +928,20 @@ export const dict = {
   "settings.notifications.title": "Notifikationer",
   "settings.context.title": "Kontekst",
 
+  "settings.agentManager.title": "Agent Manager",
+  "settings.agentManager.defaultBaseBranch.title": "Standard basisgren",
+  "settings.agentManager.defaultBaseBranch.description": "Gren brugt som base ved oprettelse af nye worktrees.",
+  "settings.agentManager.defaultBaseBranch.auto": "Automatisk registrering",
+  "settings.agentManager.defaultBaseBranch.search": "Søg grene...",
+  "settings.agentManager.defaultBaseBranch.loading": "Indlæser grene...",
+  "settings.agentManager.defaultBaseBranch.empty": "Ingen matchende grene",
+  "settings.agentManager.reviewDiffStyle.title": "Diff-visningsstil",
+  "settings.agentManager.reviewDiffStyle.description": "Hvordan diffs vises i gennemgangspanelet.",
+  "settings.agentManager.setupScript.title": "Setup Script",
+  "settings.agentManager.setupScript.description":
+    "Script der kører automatisk når et nyt worktree oprettes (f.eks. installer afhængigheder).",
+  "settings.agentManager.setupScript.button": "Rediger Setup Script",
+
   "settings.experimental.title": "Eksperimentelt",
   "settings.language.title": "Sprog",
   "settings.aboutKiloCode.title": "Om Kilo Code",

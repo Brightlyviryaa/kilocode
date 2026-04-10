@@ -935,6 +935,21 @@ export const dict = {
   "settings.notifications.title": "Obavještenja",
   "settings.context.title": "Kontekst",
 
+  "settings.agentManager.title": "Agent Manager",
+  "settings.agentManager.defaultBaseBranch.title": "Podrazumijevana osnovna grana",
+  "settings.agentManager.defaultBaseBranch.description":
+    "Grana koja se koristi kao osnova pri kreiranju novih radnih stabala.",
+  "settings.agentManager.defaultBaseBranch.auto": "Automatsko otkrivanje",
+  "settings.agentManager.defaultBaseBranch.search": "Pretraži grane...",
+  "settings.agentManager.defaultBaseBranch.loading": "Učitavanje grana...",
+  "settings.agentManager.defaultBaseBranch.empty": "Nema odgovarajućih grana",
+  "settings.agentManager.reviewDiffStyle.title": "Stil prikaza razlika",
+  "settings.agentManager.reviewDiffStyle.description": "Kako se razlike prikazuju u panelu za pregled.",
+  "settings.agentManager.setupScript.title": "Setup Script",
+  "settings.agentManager.setupScript.description":
+    "Skripta koja se automatski pokreće kada se kreira novo radno stablo (npr. instalacija zavisnosti).",
+  "settings.agentManager.setupScript.button": "Uredi Setup Script",
+
   "settings.experimental.title": "Eksperimentalno",
   "settings.language.title": "Jezik",
   "settings.aboutKiloCode.title": "O Kilo Code-u",

@@ -929,6 +929,21 @@ export const dict = {
   "settings.notifications.title": "Meldingen",
   "settings.context.title": "Context",
 
+  "settings.agentManager.title": "Agent Manager",
+  "settings.agentManager.defaultBaseBranch.title": "Standaard basisbranch",
+  "settings.agentManager.defaultBaseBranch.description":
+    "Branch die als basis wordt gebruikt bij het aanmaken van nieuwe worktrees.",
+  "settings.agentManager.defaultBaseBranch.auto": "Automatisch detecteren",
+  "settings.agentManager.defaultBaseBranch.search": "Branches zoeken...",
+  "settings.agentManager.defaultBaseBranch.loading": "Branches laden...",
+  "settings.agentManager.defaultBaseBranch.empty": "Geen overeenkomende branches",
+  "settings.agentManager.reviewDiffStyle.title": "Diff-weergavestijl",
+  "settings.agentManager.reviewDiffStyle.description": "Hoe diffs worden weergegeven in het reviewpaneel.",
+  "settings.agentManager.setupScript.title": "Setup Script",
+  "settings.agentManager.setupScript.description":
+    "Script dat automatisch wordt uitgevoerd wanneer een nieuwe worktree wordt aangemaakt (bijv. afhankelijkheden installeren).",
+  "settings.agentManager.setupScript.button": "Setup Script bewerken",
+
   "settings.experimental.title": "Experimenteel",
   "settings.language.title": "Taal",
   "settings.aboutKiloCode.title": "Over Kilo Code",

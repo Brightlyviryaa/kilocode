@@ -930,6 +930,20 @@ export const dict = {
   "settings.notifications.title": "Notificações",
   "settings.context.title": "Contexto",
 
+  "settings.agentManager.title": "Agent Manager",
+  "settings.agentManager.defaultBaseBranch.title": "Branch Base Padrão",
+  "settings.agentManager.defaultBaseBranch.description": "Branch usado como base ao criar novas worktrees.",
+  "settings.agentManager.defaultBaseBranch.auto": "Detectar automaticamente",
+  "settings.agentManager.defaultBaseBranch.search": "Pesquisar branches...",
+  "settings.agentManager.defaultBaseBranch.loading": "Carregando branches...",
+  "settings.agentManager.defaultBaseBranch.empty": "Nenhum branch correspondente",
+  "settings.agentManager.reviewDiffStyle.title": "Estilo de Diff na Revisão",
+  "settings.agentManager.reviewDiffStyle.description": "Como os diffs são exibidos no painel de revisão.",
+  "settings.agentManager.setupScript.title": "Setup Script",
+  "settings.agentManager.setupScript.description":
+    "Script executado automaticamente quando uma nova worktree é criada (ex: instalar dependências).",
+  "settings.agentManager.setupScript.button": "Editar Setup Script",
+
   "settings.experimental.title": "Experimental",
   "settings.language.title": "Idioma",
   "settings.aboutKiloCode.title": "Sobre o Kilo Code",

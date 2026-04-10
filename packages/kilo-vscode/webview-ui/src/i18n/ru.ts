@@ -935,6 +935,21 @@ export const dict = {
   "settings.notifications.title": "Уведомления",
   "settings.context.title": "Контекст",
 
+  "settings.agentManager.title": "Agent Manager",
+  "settings.agentManager.defaultBaseBranch.title": "Базовая ветка по умолчанию",
+  "settings.agentManager.defaultBaseBranch.description":
+    "Ветка, используемая как основа при создании новых рабочих деревьев.",
+  "settings.agentManager.defaultBaseBranch.auto": "Автоопределение",
+  "settings.agentManager.defaultBaseBranch.search": "Поиск веток...",
+  "settings.agentManager.defaultBaseBranch.loading": "Загрузка веток...",
+  "settings.agentManager.defaultBaseBranch.empty": "Нет подходящих веток",
+  "settings.agentManager.reviewDiffStyle.title": "Стиль отображения различий",
+  "settings.agentManager.reviewDiffStyle.description": "Как различия отображаются в панели обзора.",
+  "settings.agentManager.setupScript.title": "Setup Script",
+  "settings.agentManager.setupScript.description":
+    "Скрипт, автоматически запускаемый при создании нового рабочего дерева (например, установка зависимостей).",
+  "settings.agentManager.setupScript.button": "Редактировать Setup Script",
+
   "settings.experimental.title": "Экспериментальное",
   "settings.language.title": "Язык",
   "settings.aboutKiloCode.title": "О Kilo Code",

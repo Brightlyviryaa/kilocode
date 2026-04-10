@@ -922,6 +922,20 @@ export const dict = {
   "settings.notifications.title": "الإشعارات",
   "settings.context.title": "السياق",
 
+  "settings.agentManager.title": "Agent Manager",
+  "settings.agentManager.defaultBaseBranch.title": "الفرع الأساسي الافتراضي",
+  "settings.agentManager.defaultBaseBranch.description": "الفرع المستخدم كأساس عند إنشاء أشجار عمل جديدة.",
+  "settings.agentManager.defaultBaseBranch.auto": "كشف تلقائي",
+  "settings.agentManager.defaultBaseBranch.search": "البحث عن الفروع...",
+  "settings.agentManager.defaultBaseBranch.loading": "جارٍ تحميل الفروع...",
+  "settings.agentManager.defaultBaseBranch.empty": "لا توجد فروع مطابقة",
+  "settings.agentManager.reviewDiffStyle.title": "نمط عرض الفروقات",
+  "settings.agentManager.reviewDiffStyle.description": "كيفية عرض الفروقات في لوحة المراجعة.",
+  "settings.agentManager.setupScript.title": "Setup Script",
+  "settings.agentManager.setupScript.description":
+    "سكريبت يعمل تلقائيًا عند إنشاء شجرة عمل جديدة (مثل تثبيت التبعيات).",
+  "settings.agentManager.setupScript.button": "تحرير سكريبت الإعداد",
+
   "settings.experimental.title": "تجريبي",
   "settings.language.title": "اللغة",
   "settings.aboutKiloCode.title": "حول Kilo Code",

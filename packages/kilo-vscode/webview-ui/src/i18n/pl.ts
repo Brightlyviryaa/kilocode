@@ -932,6 +932,20 @@ export const dict = {
   "settings.notifications.title": "Powiadomienia",
   "settings.context.title": "Kontekst",
 
+  "settings.agentManager.title": "Agent Manager",
+  "settings.agentManager.defaultBaseBranch.title": "Domyślna gałąź bazowa",
+  "settings.agentManager.defaultBaseBranch.description": "Gałąź używana jako baza przy tworzeniu nowych worktree.",
+  "settings.agentManager.defaultBaseBranch.auto": "Automatyczne wykrywanie",
+  "settings.agentManager.defaultBaseBranch.search": "Szukaj gałęzi...",
+  "settings.agentManager.defaultBaseBranch.loading": "Ładowanie gałęzi...",
+  "settings.agentManager.defaultBaseBranch.empty": "Brak pasujących gałęzi",
+  "settings.agentManager.reviewDiffStyle.title": "Styl wyświetlania różnic",
+  "settings.agentManager.reviewDiffStyle.description": "Sposób wyświetlania różnic w panelu przeglądu.",
+  "settings.agentManager.setupScript.title": "Setup Script",
+  "settings.agentManager.setupScript.description":
+    "Skrypt uruchamiany automatycznie przy tworzeniu nowego worktree (np. instalacja zależności).",
+  "settings.agentManager.setupScript.button": "Edytuj Setup Script",
+
   "settings.experimental.title": "Eksperymentalne",
   "settings.language.title": "Język",
   "settings.aboutKiloCode.title": "O Kilo Code",

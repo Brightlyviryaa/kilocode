@@ -931,6 +931,20 @@ export const dict = {
   "settings.notifications.title": "Bildirimler",
   "settings.context.title": "Bağlam",
 
+  "settings.agentManager.title": "Agent Manager",
+  "settings.agentManager.defaultBaseBranch.title": "Varsayılan temel dal",
+  "settings.agentManager.defaultBaseBranch.description": "Yeni worktree oluşturulurken temel olarak kullanılan dal.",
+  "settings.agentManager.defaultBaseBranch.auto": "Otomatik algıla",
+  "settings.agentManager.defaultBaseBranch.search": "Dal ara...",
+  "settings.agentManager.defaultBaseBranch.loading": "Dallar yükleniyor...",
+  "settings.agentManager.defaultBaseBranch.empty": "Eşleşen dal bulunamadı",
+  "settings.agentManager.reviewDiffStyle.title": "İnceleme fark stili",
+  "settings.agentManager.reviewDiffStyle.description": "Farkların inceleme panelinde nasıl görüntülendiği.",
+  "settings.agentManager.setupScript.title": "Setup Script",
+  "settings.agentManager.setupScript.description":
+    "Yeni bir worktree oluşturulduğunda otomatik olarak çalışan betik (ör. bağımlılık kurulumu).",
+  "settings.agentManager.setupScript.button": "Setup Script Düzenle",
+
   "settings.experimental.title": "Deneysel",
   "settings.language.title": "Dil",
   "settings.aboutKiloCode.title": "Kilo Code Hakkında",

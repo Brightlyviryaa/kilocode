@@ -924,6 +924,20 @@ export const dict = {
   "settings.notifications.title": "การแจ้งเตือน",
   "settings.context.title": "บริบท",
 
+  "settings.agentManager.title": "Agent Manager",
+  "settings.agentManager.defaultBaseBranch.title": "สาขาฐานเริ่มต้น",
+  "settings.agentManager.defaultBaseBranch.description": "สาขาที่ใช้เป็นฐานเมื่อสร้าง worktree ใหม่",
+  "settings.agentManager.defaultBaseBranch.auto": "ตรวจจับอัตโนมัติ",
+  "settings.agentManager.defaultBaseBranch.search": "ค้นหาสาขา...",
+  "settings.agentManager.defaultBaseBranch.loading": "กำลังโหลดสาขา...",
+  "settings.agentManager.defaultBaseBranch.empty": "ไม่พบสาขาที่ตรงกัน",
+  "settings.agentManager.reviewDiffStyle.title": "รูปแบบการแสดงผลต่าง",
+  "settings.agentManager.reviewDiffStyle.description": "วิธีแสดงผลต่างในแผงตรวจสอบ",
+  "settings.agentManager.setupScript.title": "Setup Script",
+  "settings.agentManager.setupScript.description":
+    "สคริปต์ที่ทำงานอัตโนมัติเมื่อสร้าง worktree ใหม่ (เช่น ติดตั้ง dependencies)",
+  "settings.agentManager.setupScript.button": "แก้ไข Setup Script",
+
   "settings.experimental.title": "ทดลอง",
   "settings.language.title": "ภาษา",
   "settings.aboutKiloCode.title": "เกี่ยวกับ Kilo Code",

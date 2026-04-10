@@ -927,6 +927,21 @@ export const dict = {
   "settings.notifications.title": "通知",
   "settings.context.title": "コンテキスト",
 
+  "settings.agentManager.title": "Agent Manager",
+  "settings.agentManager.defaultBaseBranch.title": "デフォルトベースブランチ",
+  "settings.agentManager.defaultBaseBranch.description":
+    "新しいワークツリーを作成する際にベースとして使用するブランチ。",
+  "settings.agentManager.defaultBaseBranch.auto": "自動検出",
+  "settings.agentManager.defaultBaseBranch.search": "ブランチを検索...",
+  "settings.agentManager.defaultBaseBranch.loading": "ブランチを読み込み中...",
+  "settings.agentManager.defaultBaseBranch.empty": "一致するブランチがありません",
+  "settings.agentManager.reviewDiffStyle.title": "レビュー差分スタイル",
+  "settings.agentManager.reviewDiffStyle.description": "レビューパネルでの差分の表示方法。",
+  "settings.agentManager.setupScript.title": "Setup Script",
+  "settings.agentManager.setupScript.description":
+    "新しいワークツリーが作成されたときに自動的に実行されるスクリプト（例：依存関係のインストール）。",
+  "settings.agentManager.setupScript.button": "Setup Scriptを編集",
+
   "settings.experimental.title": "実験的機能",
   "settings.language.title": "言語",
   "settings.aboutKiloCode.title": "Kilo Codeについて",

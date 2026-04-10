@@ -1452,6 +1452,8 @@ export type ExtensionMessage =
   | AgentManagerSessionAddedMessage
   | AgentManagerSessionForkedMessage
   | AgentManagerStateMessage
+  | AgentManagerSettingsMessage
+  | AgentManagerBranchesSettingsMessage
   | AgentManagerKeybindingsMessage
   | AgentManagerMultiVersionProgressMessage
   | AgentManagerSetSessionModelMessage
@@ -2034,7 +2036,43 @@ export interface SetSessionsCollapsedRequest {
   collapsed: boolean
 }
 
-// Persist review diff style preference
+// Agent manager settings response (extension → webview, via SettingsEditorProvider)
+export interface AgentManagerSettingsMessage {
+  type: "agentManagerSettings"
+  defaultBaseBranch: string
+  reviewDiffStyle: "unified" | "split"
+}
+
+// Agent manager branches response (extension → webview, for default base branch picker)
+export interface AgentManagerBranchesSettingsMessage {
+  type: "agentManagerBranches"
+  branches: BranchInfo[]
+  defaultBranch: string
+}
+
+// Request agent manager settings from extension (via SettingsEditorProvider)
+export interface RequestAgentManagerSettingsMessage {
+  type: "requestAgentManagerSettings"
+}
+
+// Set a single agent manager setting (via SettingsEditorProvider → VS Code command)
+export interface SetAgentManagerSettingMessage {
+  type: "setAgentManagerSetting"
+  key: string
+  value: unknown
+}
+
+// Request branch list for default base branch picker
+export interface RequestAgentManagerBranchesMessage {
+  type: "requestAgentManagerBranches"
+}
+
+// Open extension settings panel (from agent manager)
+export interface OpenAgentManagerSettingsRequest {
+  type: "agentManager.openSettings"
+}
+
+// Persist review diff style from inline toggle (agent manager → extension)
 export interface SetReviewDiffStyleRequest {
   type: "agentManager.setReviewDiffStyle"
   style: "unified" | "split"
@@ -2409,6 +2447,10 @@ export type WebviewMessage =
   | SetWorktreeOrderRequest
   | SetSessionsCollapsedRequest
   | SetReviewDiffStyleRequest
+  | OpenAgentManagerSettingsRequest
+  | RequestAgentManagerSettingsMessage
+  | SetAgentManagerSettingMessage
+  | RequestAgentManagerBranchesMessage
   | PersistVariantRequest
   | RequestVariantsMessage
   | RequestCloudSessionDataMessage

@@ -932,6 +932,21 @@ export const dict = {
   "settings.notifications.title": "Сповіщення",
   "settings.context.title": "Контекст",
 
+  "settings.agentManager.title": "Agent Manager",
+  "settings.agentManager.defaultBaseBranch.title": "Базова гілка за замовчуванням",
+  "settings.agentManager.defaultBaseBranch.description":
+    "Гілка, яка використовується як основа при створенні нових робочих дерев.",
+  "settings.agentManager.defaultBaseBranch.auto": "Автовизначення",
+  "settings.agentManager.defaultBaseBranch.search": "Пошук гілок...",
+  "settings.agentManager.defaultBaseBranch.loading": "Завантаження гілок...",
+  "settings.agentManager.defaultBaseBranch.empty": "Відповідних гілок не знайдено",
+  "settings.agentManager.reviewDiffStyle.title": "Стиль відображення відмінностей",
+  "settings.agentManager.reviewDiffStyle.description": "Як відмінності відображаються на панелі перегляду.",
+  "settings.agentManager.setupScript.title": "Setup Script",
+  "settings.agentManager.setupScript.description":
+    "Скрипт, який автоматично запускається при створенні нового робочого дерева (наприклад, встановлення залежностей).",
+  "settings.agentManager.setupScript.button": "Редагувати Setup Script",
+
   "settings.experimental.title": "Експериментальне",
   "settings.language.title": "Мова",
   "settings.aboutKiloCode.title": "Про Kilo Code",
